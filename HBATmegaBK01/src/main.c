@@ -31,9 +31,6 @@
 #include <asf.h>
 #include "bklib.h"
 
-int s = 10;
-module_var_typ module_var[s];
-
 EEMEM uint16_t eeBuskopplerVersion = FIRMWARE_VERSION;
 EEMEM uint8_t eeBuskopplerNr = BUSKOPPLER_NR;
 EEMEM uint8_t eeFirmwareOK = 1;
@@ -50,9 +47,9 @@ PROGMEM const module_parm_typ module_parm[DEVICE_MODULE_ARRAY_SIZE] =
 		{	L07_KG_LAGER}, &module_var[0]
 	},
 
-	// Buskoppler 29 empfaengt Nachrichten fuer Temperatursensor: Modul 2 ist Temperatur
-	// parm1 = Intervall in Sekunden, in dem der Messwert gesendet wird
-	// Intervall: 20 Minuten = 1200 Sekunden
+	// Buskoppler 29 empfängt Nachrichten für Temperatursensor: KLIMA_LOGIK_TEMP ist Modul für Temperatur
+	// parm1 = interval in seconds, in which the measured value gets sent
+	//			interval: 20 minutes = 1200 seconds
 
 	{
 		klima_temp_typ, 0, 1200, 0, 0, 0, 0,

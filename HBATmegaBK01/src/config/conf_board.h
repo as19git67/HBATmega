@@ -11,21 +11,20 @@
 #ifndef CONF_BOARD_H
 #define CONF_BOARD_H
 
+#include "bkatmega32.h"
+
+
 #define BUSKOPPLER_NR				1
 
 // External oscillator settings.
 // Uncomment and set correct values if external oscillator is used.
 
 // External oscillator frequency
-#define BOARD_XOSC_HZ          4000000
+#define BOARD_XOSC_HZ			4000000
+#define F_CPU					4000000
 
 #define BOOTSIZE				1024
 #define MT_BOOTLOADER_ADDRESS	0x7800
-
-// small size
-#define module_parm_typ			module_parm_typ_small
-#define DEVICE_MODULES_SIZE		DEVICE_MODULES_SIZE_SMALL
-#define CAN_ADDRESS_ARRAY_SIZE		25
 
 // External oscillator type.
 //!< External clock signal

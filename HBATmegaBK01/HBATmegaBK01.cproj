@@ -262,6 +262,11 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\HBATmega32BKLib\HBATmega32BKLib.cproj">
+      <Name>HBATmega32BKLib</Name>
+      <Project>{19b33dd1-f340-4384-9fd8-e925daae4557}</Project>
+      <Private>True</Private>
+    </ProjectReference>
     <ProjectReference Include="..\HBATmegaBKLib\HBATmegaBKLib.cproj">
       <Name>HBATmegaBKLib</Name>
       <Project>{2e951ad1-c081-4f3e-bde0-76bf8b844fbc}</Project>

@@ -12,11 +12,15 @@
 #include <avr/sleep.h>
 #include <avr/power.h>
 #include <avr/wdt.h>
+#include <util/delay.h>
 
 #include "bklib.h"
+#include "spi.h"
+#include "can.h"
+#include "mcp2515.h"
 
-volatile uint8_t error_flags;
-
+uint8_t error_flags;
+module_var_typ module_var[DEVICE_MODULE_ARRAY_SIZE];
 
 int bk_init(void *bootloaderAddress)
 {
@@ -77,13 +81,13 @@ int bk_init(void *bootloaderAddress)
 
 	// RS von CAN Controller auf low
 	drv_pwdn1_ddr  |=  _BV(drv_pwdn1_bit);	// drv_pwdn1_bit = 4 = high = OUTPUT
-	drv_pwdn1_port &= ~_BV(drv_pwdn1_bit);	// bit 4 PORTD auf low
+	drv_pwdn1_port &= ~_BV(drv_pwdn1_bit);	// bit 4 PORTD to low
 
 	spi_master_init();
 
 
 	spi_const_mcp2515_0(mcp_buf, mcp2515_bef_reset);		// Software-Reset an MCP2515
-	delay_us(15000);										// warten, bis MCP2515 Reset verarbeitet hat
+	_delay_us(15000);										// wait, until MCP2515 has processed the reset
 
 	resetx_pd3_port |= _BV(resetx_pd3_bit);					// RESETX_PD3 auf 1; externen Reset (Port D Bit 3) beenden
 

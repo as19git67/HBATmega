@@ -176,7 +176,4 @@ uint8_t sendMsgAckArray(uint8_t targetBuskopplerNumber, uint8_t messageType, uin
 #define CanMsgGetKlimaTemps					230
 #define CanMsgDebugInfo						229
 
-
-
-
 #endif /* BKPROTOCOL_H_ */
